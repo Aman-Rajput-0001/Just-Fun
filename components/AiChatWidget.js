@@ -381,11 +381,6 @@ export default function AiChatWidget() {
                     onListeningChange={setVoiceListening}
                   />
                 )}
-                <p className="mt-2 text-[11px] text-mute">
-                  Chat messages are sent to Google Gemini for processing. Avoid
-                  sharing personal details. Use property enquiry forms to
-                  contact our team.
-                </p>
               </form>
             </>
           )}

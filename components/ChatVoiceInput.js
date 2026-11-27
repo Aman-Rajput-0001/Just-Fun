@@ -178,12 +178,6 @@ export default function ChatVoiceInput({
           : notice ||
             "Speak, review the text, then Send. Mixed-language accuracy may vary."}
       </p>
-      {available && (
-        <p className="text-[11px] leading-4 text-mute">
-          Voice may be processed by your browser’s speech service. Audio is not
-          saved by Brickbaaz.
-        </p>
-      )}
     </div>
   );
 }
