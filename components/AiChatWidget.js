@@ -8,7 +8,7 @@ import { redactChatContact } from "@/lib/chat-input";
 const prompts = ["Buy a home", "Find a rental", "Request a site visit"];
 const welcome = {
   role: "assistant",
-  text: "Namaste! Buy, rent ya site visit mein kya help chahiye? Budget, locality aur BHK batayein. Current availability listing page par confirm karein.",
+  text: "Namaste! Main Sara, Brickbaaz ki AI assistant hoon. Buy, rent ya site visit mein kya help chahiye? Budget, locality aur BHK batayein. Current availability listing page par confirm karein.",
 };
 
 function filterLabels(filters) {
@@ -152,7 +152,7 @@ export default function AiChatWidget() {
         aria-expanded={open}
         className={`fixed bottom-24 right-6 z-40 rounded-full border border-brand bg-navy px-5 py-3 text-sm font-bold text-white shadow-xl ${formFocused ? "invisible" : ""}`}
       >
-        Chat with Brickbaaz
+        Chat with Sara
       </button>
       <dialog
         ref={dialog}
@@ -165,10 +165,10 @@ export default function AiChatWidget() {
           <header className="flex items-center justify-between gap-4 border-b border-line bg-navy p-5 text-white">
             <div>
               <h2 id="bb-ai-title" className="text-lg font-bold">
-                Brickbaaz Assistant
+                Sara
               </h2>
               <p className="mt-1 text-xs text-white/70">
-                Property browsing assistant
+                Brickbaaz AI assistant
               </p>
             </div>
             <button
@@ -222,7 +222,7 @@ export default function AiChatWidget() {
                     }
                   >
                     <p className="mb-2 text-xs font-bold">
-                      {message.role === "user" ? "You" : "Brickbaaz"}
+                      {message.role === "user" ? "You" : "Sara"}
                     </p>
                     <p className="whitespace-pre-wrap break-words leading-6">
                       {message.text}
