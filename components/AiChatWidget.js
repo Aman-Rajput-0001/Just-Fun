@@ -9,7 +9,7 @@ import { redactChatContact } from "@/lib/chat-input";
 const prompts = ["Buy a home", "Find a rental", "Request a site visit"];
 const welcome = {
   role: "assistant",
-  text: "Namaste! Main Sara, Brickbaaz ki AI assistant hoon. Buy, rent ya site visit mein kya help chahiye? Budget, locality aur BHK batayein. Current availability listing page par confirm karein.",
+  text: "Namaste! Buy, rent ya site visit mein kya help chahiye? Budget, locality aur BHK batayein. Current availability listing page par confirm karein.",
 };
 
 function filterLabels(filters) {
@@ -223,9 +223,9 @@ export default function AiChatWidget() {
                         : "mr-4 rounded-2xl border border-line bg-fill p-4 text-sm"
                     }
                   >
-                    <p className="mb-2 text-xs font-bold">
-                      {message.role === "user" ? "You" : "Sara"}
-                    </p>
+                    {message.role === "user" && (
+                      <p className="mb-2 text-xs font-bold">You</p>
+                    )}
                     <p className="whitespace-pre-wrap break-words leading-6">
                       {message.text}
                     </p>
