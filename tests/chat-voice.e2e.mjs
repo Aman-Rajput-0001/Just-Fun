@@ -62,9 +62,9 @@ try {
   });
   await page.goto(origin + "/about", { waitUntil: "networkidle" });
   await page
-    .getByRole("button", { name: "Chat with Sara", exact: true })
+    .getByRole("button", { name: "Chat with Bricko", exact: true })
     .click();
-  const dialog = page.getByRole("dialog", { name: "Sara", exact: true });
+  const dialog = page.getByRole("dialog", { name: "Bricko", exact: true });
   const input = dialog.getByRole("textbox", {
     name: "Your message",
     exact: true,
@@ -135,7 +135,7 @@ try {
     true,
   );
   await page
-    .getByRole("button", { name: "Chat with Sara", exact: true })
+    .getByRole("button", { name: "Chat with Bricko", exact: true })
     .click();
   await expect(start()).toBeEnabled();
   await expect(input).toBeEnabled();
@@ -154,7 +154,7 @@ try {
   }
   await fs.mkdir(".tmp-projects/netlify-test", { recursive: true });
   await page.screenshot({
-    path: ".tmp-projects/netlify-test/sara-voice-controls.png",
+    path: ".tmp-projects/netlify-test/bricko-voice-controls.png",
   });
   assert.deepEqual(pageErrors, []);
   const unsupported = await browser.newContext();
@@ -165,7 +165,7 @@ try {
   const fallback = await unsupported.newPage();
   await fallback.goto(origin + "/about", { waitUntil: "networkidle" });
   await fallback
-    .getByRole("button", { name: "Chat with Sara", exact: true })
+    .getByRole("button", { name: "Chat with Bricko", exact: true })
     .click();
   await expect(
     fallback.getByRole("button", { name: "Start voice input", exact: true }),

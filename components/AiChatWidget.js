@@ -154,7 +154,7 @@ export default function AiChatWidget() {
         aria-expanded={open}
         className={`fixed bottom-24 right-6 z-40 rounded-full border border-brand bg-navy px-5 py-3 text-sm font-bold text-white shadow-xl ${formFocused ? "invisible" : ""}`}
       >
-        Chat with Sara
+        Chat with Bricko
       </button>
       <dialog
         ref={dialog}
@@ -167,7 +167,7 @@ export default function AiChatWidget() {
           <header className="flex items-center justify-between gap-4 border-b border-line bg-navy p-5 text-white">
             <div>
               <h2 id="bb-ai-title" className="text-lg font-bold">
-                Sara
+                Bricko
               </h2>
               <p className="mt-1 text-xs text-white/70">
                 Brickbaaz AI assistant
