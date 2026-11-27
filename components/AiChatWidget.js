@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import InterestForm from "@/components/InterestForm";
+import ChatVoiceInput from "@/components/ChatVoiceInput";
 import { redactChatContact } from "@/lib/chat-input";
 
 const prompts = ["Buy a home", "Find a rental", "Request a site visit"];
@@ -33,6 +34,7 @@ export default function AiChatWidget() {
   const [messages, setMessages] = useState([welcome]);
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
+  const [voiceListening, setVoiceListening] = useState(false);
   const [enquiry, setEnquiry] = useState(null);
   const [formFocused, setFormFocused] = useState(false);
   const dialog = useRef(null);
@@ -88,7 +90,7 @@ export default function AiChatWidget() {
 
   async function send(text) {
     const value = text.trim();
-    if (!value || pending) return;
+    if (!value || pending || voiceListening) return;
     const history = [...messages.slice(1), { role: "user", text: value }].slice(
       -11,
     );
@@ -250,7 +252,7 @@ export default function AiChatWidget() {
                         </ul>
                         <button
                           type="button"
-                          disabled={pending}
+                          disabled={pending || voiceListening}
                           onClick={() => {
                             setDraft(editableRequirements(message.filters));
                             input.current?.focus();
@@ -323,7 +325,7 @@ export default function AiChatWidget() {
               <div className="flex flex-wrap gap-2 px-5 pb-3">
                 <button
                   type="button"
-                  disabled={pending}
+                  disabled={pending || voiceListening}
                   onClick={() => requestEnquiry()}
                   className="rounded-full border border-line px-3 py-2 text-xs disabled:opacity-50"
                 >
@@ -333,7 +335,7 @@ export default function AiChatWidget() {
                   <button
                     key={prompt}
                     type="button"
-                    disabled={pending}
+                    disabled={pending || voiceListening}
                     onClick={() => send(prompt)}
                     className="rounded-full border border-line px-3 py-2 text-xs disabled:opacity-50"
                   >
@@ -356,6 +358,7 @@ export default function AiChatWidget() {
                     ref={input}
                     id="bb-ai-message"
                     value={draft}
+                    disabled={voiceListening}
                     onChange={(event) => setDraft(event.target.value)}
                     maxLength={1000}
                     placeholder="Budget, locality aur BHK batayein…"
@@ -363,12 +366,21 @@ export default function AiChatWidget() {
                   />
                   <button
                     type="submit"
-                    disabled={pending || !draft.trim()}
+                    disabled={pending || voiceListening || !draft.trim()}
                     className="rounded-xl bg-navy px-4 text-sm font-bold text-white disabled:opacity-40"
                   >
                     Send
                   </button>
                 </div>
+                {open && (
+                  <ChatVoiceInput
+                    active={open && !enquiry}
+                    disabled={pending}
+                    value={draft}
+                    onTranscript={setDraft}
+                    onListeningChange={setVoiceListening}
+                  />
+                )}
                 <p className="mt-2 text-[11px] text-mute">
                   Chat messages are sent to Google Gemini for processing. Avoid
                   sharing personal details. Use property enquiry forms to
