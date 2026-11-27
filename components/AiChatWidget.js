@@ -353,25 +353,6 @@ export default function AiChatWidget() {
                 <label htmlFor="bb-ai-message" className="sr-only">
                   Your message
                 </label>
-                <div className="flex gap-2">
-                  <input
-                    ref={input}
-                    id="bb-ai-message"
-                    value={draft}
-                    disabled={voiceListening}
-                    onChange={(event) => setDraft(event.target.value)}
-                    maxLength={1000}
-                    placeholder="Budget, locality aur BHK batayein…"
-                    className="min-w-0 flex-1 rounded-xl border border-line bg-fill px-3 py-3 text-sm"
-                  />
-                  <button
-                    type="submit"
-                    disabled={pending || voiceListening || !draft.trim()}
-                    className="rounded-xl bg-navy px-4 text-sm font-bold text-white disabled:opacity-40"
-                  >
-                    Send
-                  </button>
-                </div>
                 {open && (
                   <ChatVoiceInput
                     active={open && !enquiry}
@@ -379,7 +360,27 @@ export default function AiChatWidget() {
                     value={draft}
                     onTranscript={setDraft}
                     onListeningChange={setVoiceListening}
-                  />
+                    submitButton={
+                      <button
+                        type="submit"
+                        disabled={pending || voiceListening || !draft.trim()}
+                        className="h-12 rounded-xl bg-navy px-4 text-sm font-bold text-white disabled:opacity-40"
+                      >
+                        Send
+                      </button>
+                    }
+                  >
+                    <input
+                      ref={input}
+                      id="bb-ai-message"
+                      value={draft}
+                      disabled={voiceListening}
+                      onChange={(event) => setDraft(event.target.value)}
+                      maxLength={1000}
+                      placeholder="Budget, locality aur BHK batayein…"
+                      className="h-12 w-full min-w-0 rounded-xl border border-line bg-fill py-3 pl-3 pr-12 text-sm"
+                    />
+                  </ChatVoiceInput>
                 )}
               </form>
             </>

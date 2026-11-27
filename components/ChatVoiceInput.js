@@ -28,6 +28,8 @@ export default function ChatVoiceInput({
   value,
   onTranscript,
   onListeningChange,
+  children,
+  submitButton,
 }) {
   const available = useSyncExternalStore(subscribe, supported, serverSupported);
   const [language, setLanguage] = useState("hi-IN");
@@ -131,29 +133,35 @@ export default function ChatVoiceInput({
   }
 
   return (
-    <div className="mt-3 space-y-1.5">
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          aria-label={listening ? "Stop voice input" : "Start voice input"}
-          aria-pressed={listening}
-          disabled={!available || disabled}
-          onClick={toggle}
-          className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold disabled:opacity-50 ${listening ? "border-red-300 bg-red-50 text-red-700" : "border-line bg-fill text-ink"}`}
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            className="h-4 w-4"
+    <div className="space-y-2">
+      <div className="flex items-start gap-2">
+        <div className="relative min-w-0 flex-1">
+          {children}
+          <button
+            type="button"
+            aria-label={listening ? "Stop voice input" : "Start voice input"}
+            aria-pressed={listening}
+            title={listening ? "Stop voice input" : "Start voice input"}
+            disabled={!available || disabled}
+            onClick={toggle}
+            className={`absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg transition disabled:opacity-40 ${listening ? "bg-red-50 text-red-700" : "text-mute hover:bg-white hover:text-brand"}`}
           >
-            <rect x="9" y="2" width="6" height="12" rx="3" />
-            <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
-          </svg>
-          {listening ? "Stop" : "Speak"}
-        </button>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              className="h-4 w-4"
+            >
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
+            </svg>
+          </button>
+        </div>
+        {submitButton}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
         <label className="flex min-w-0 items-center gap-2 text-xs text-mute">
           Voice language
           <select
@@ -175,8 +183,7 @@ export default function ChatVoiceInput({
       >
         {!available
           ? "Voice input is unavailable in this browser. You can still type your message."
-          : notice ||
-            "Speak, review the text, then Send. Mixed-language accuracy may vary."}
+          : notice || "Review voice text before sending."}
       </p>
     </div>
   );

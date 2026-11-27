@@ -141,6 +141,12 @@ try {
   await expect(input).toBeEnabled();
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    const field = await input.boundingBox();
+    const mic = await start().boundingBox();
+    assert(field && mic);
+    assert(mic.x >= field.x && mic.x + mic.width <= field.x + field.width);
+    assert(mic.y >= field.y && mic.y + mic.height <= field.y + field.height);
+    assert.equal((await start().innerText()).trim(), "");
     assert.equal(
       await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth),
       true,
