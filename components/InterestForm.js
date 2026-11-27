@@ -11,6 +11,7 @@ export default function InterestForm({
   loan,
   source = "website",
   campaign,
+  initialMessage,
   manual = false,
 }) {
   const [state, action, pending] = useActionState(
@@ -148,9 +149,10 @@ export default function InterestForm({
           rows={3}
           maxLength={3000}
           defaultValue={
-            manual
+            initialMessage ??
+            (manual
               ? ""
-              : `Hi, I'm interested in "${type === "LOAN" ? loan || LOANS[0] : title}" on Brickbaaz.`
+              : `Hi, I'm interested in "${type === "LOAN" ? loan || LOANS[0] : title}" on Brickbaaz.`)
           }
           className={inputCls}
         />

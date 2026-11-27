@@ -66,35 +66,44 @@ export async function submitInterest(_prev, fd) {
   } else if (type === "OTHER") {
     interest = "Property assistance";
   } else return { error: "Invalid enquiry type." };
-  const existing = await prisma.crmLead.findFirst({
-    where: {
-      phone,
-      type,
-      interest,
-      createdAt: { gte: new Date(Date.now() - 60000) },
-    },
-  });
-  if (existing) return { ok: true };
-  const lead = await prisma.crmLead.create({
-    data: {
-      name,
-      phone,
-      email: email || null,
-      type,
-      interest,
-      amount,
-      propertyId,
-      projectId,
-      message: clean(fd.get("message"), 3000) || null,
-      source: clean(fd.get("source"), 80) || "website",
-      campaign: clean(fd.get("campaign"), 100) || null,
-      consentAt: new Date(),
-      activities: {
-        create: { body: "Customer submitted an interest enquiry." },
-      },
-    },
-  });
-  await ownerLeadNotification(lead);
+  try {
+    await prisma.$transaction(async (tx) => {
+      // Serialize duplicate enquiries across server instances and retries.
+      const duplicateKey = JSON.stringify([phone, type, interest]);
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${duplicateKey}))`;
+      const existing = await tx.crmLead.findFirst({
+        where: {
+          phone,
+          type,
+          interest,
+          createdAt: { gte: new Date(Date.now() - 60000) },
+        },
+      });
+      if (existing) return;
+      const lead = await tx.crmLead.create({
+        data: {
+          name,
+          phone,
+          email: email || null,
+          type,
+          interest,
+          amount,
+          propertyId,
+          projectId,
+          message: clean(fd.get("message"), 3000) || null,
+          source: clean(fd.get("source"), 80) || "website",
+          campaign: clean(fd.get("campaign"), 100) || null,
+          consentAt: new Date(),
+          activities: {
+            create: { body: "Customer submitted an interest enquiry." },
+          },
+        },
+      });
+      await ownerLeadNotification(lead, tx);
+    });
+  } catch {
+    return { error: "We could not save your enquiry. Please try again." };
+  }
   refresh();
   return { ok: true };
 }
