@@ -11,6 +11,23 @@ const welcome = {
   text: "Namaste! Buy, rent ya site visit mein kya help chahiye? Budget, locality aur BHK batayein. Current availability listing page par confirm karein.",
 };
 
+function filterLabels(filters) {
+  return [
+    filters.purpose === "rent" ? "Rent" : "Buy",
+    filters.city,
+    filters.locality || "Any locality",
+    filters.bedrooms ? `${filters.bedrooms} BHK` : "Any BHK",
+    filters.type ? filters.type.replaceAll("_", " ") : "Any property type",
+    filters.maxPrice == null
+      ? "No budget limit"
+      : `Up to ₹${new Intl.NumberFormat("en-IN").format(filters.maxPrice)}${filters.purpose === "rent" ? "/month" : ""}`,
+  ];
+}
+
+function editableRequirements(filters) {
+  return `${filters.purpose === "rent" ? "Rent" : "Buy"} in ${filters.city}, ${filters.locality || "any locality"}, ${filters.bedrooms ? `${filters.bedrooms} BHK` : "any BHK"}, ${filters.type ? filters.type.replaceAll("_", " ") : "any property type"}. ${filters.maxPrice == null ? "Budget unlimited" : `Maximum budget INR ${filters.maxPrice}${filters.purpose === "rent" ? " per month" : ""}`}.`;
+}
+
 export default function AiChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([welcome]);
@@ -42,10 +59,13 @@ export default function AiChatWidget() {
 
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
-    const update = () => setFormFocused(Boolean(
-      document.activeElement?.closest("form") &&
-      !dialog.current?.contains(document.activeElement),
-    ));
+    const update = () =>
+      setFormFocused(
+        Boolean(
+          document.activeElement?.closest("form") &&
+          !dialog.current?.contains(document.activeElement),
+        ),
+      );
     document.addEventListener("focusin", update);
     document.addEventListener("focusout", update);
     return () => {
@@ -81,7 +101,15 @@ export default function AiChatWidget() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: history.map(({ role, text }) => ({ role, text })),
+          messages: history.map(({ role, text, filters }) => ({
+            role,
+            text: filters
+              ? `${text}\nApplied filters: ${editableRequirements(filters)}`.slice(
+                  0,
+                  1000,
+                )
+              : text,
+          })),
         }),
         signal: controller.current.signal,
       });
@@ -93,6 +121,7 @@ export default function AiChatWidget() {
           role: "assistant",
           text: result.text,
           properties: result.properties || [],
+          filters: result.filters || null,
           href: "/search",
           label: "Browse properties",
         },
@@ -198,6 +227,43 @@ export default function AiChatWidget() {
                     <p className="whitespace-pre-wrap break-words leading-6">
                       {message.text}
                     </p>
+                    {message.filters && (
+                      <section
+                        aria-label="Applied search filters"
+                        className="mt-3 rounded-xl border border-line bg-white p-3"
+                      >
+                        <p className="text-xs font-bold">
+                          Searched with these filters
+                        </p>
+                        <ul
+                          className="mt-2 flex flex-wrap gap-1.5"
+                          aria-label="Search requirements"
+                        >
+                          {filterLabels(message.filters).map((label, i) => (
+                            <li
+                              key={i}
+                              className="rounded-lg bg-fill px-2 py-1 text-xs break-words"
+                            >
+                              {label}
+                            </li>
+                          ))}
+                        </ul>
+                        <button
+                          type="button"
+                          disabled={pending}
+                          onClick={() => {
+                            setDraft(editableRequirements(message.filters));
+                            input.current?.focus();
+                          }}
+                          className="mt-2 text-xs font-bold text-brand underline disabled:opacity-50"
+                        >
+                          Edit requirements
+                        </button>
+                        <p className="mt-1 text-[11px] text-mute">
+                          Kuch galat hai? Edit karke Send karein.
+                        </p>
+                      </section>
+                    )}
                     {message.properties?.map((property) => (
                       <article
                         key={property.id}

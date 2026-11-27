@@ -7,7 +7,7 @@ const helpers = await import(
     Buffer.from(readFileSync("lib/chat-input.js")).toString("base64")
 );
 const routeSource = readFileSync("app/api/chat/route.js", "utf8")
-  .replace(/^import .*;\r?\n/gm, "")
+  .replace(/^import\s+[\s\S]*?;\r?\n/gm, "")
   .replace(/export const runtime.*;\r?\n/, "")
   .replace("export async function POST", "async function POST");
 const propertySource = readFileSync("lib/properties.js", "utf8");
@@ -56,6 +56,7 @@ function setup({
     "fetch",
     "chatOriginAllowed",
     "redactChatContact",
+    "explicitChatBudget",
     routeSource + ";return POST;",
   )(
     parseFilters,
@@ -65,6 +66,7 @@ function setup({
     fetchMock,
     helpers.chatOriginAllowed,
     helpers.redactChatContact,
+    helpers.explicitChatBudget,
   );
   return { handler, calls: () => calls };
 }
@@ -198,7 +200,77 @@ test("no matches is explicit and invalid constraints reject safely", async () =>
     assert.equal(
       (
         await setup({ plan: { ...searchPlan, ...override } }).handler(
-          request(valid),
+          request({ messages: [{ role: "user", text: "Show properties" }] }),
+        )
+      ).status,
+      503,
+    );
+});
+
+test("explicit Hinglish budgets use INR arithmetic without treating BHK or EMI as prices", () => {
+  for (const [text, expected] of [
+    ["Budget 3.2 crore tak rakho aur 3 BHK chahiye", 32000000],
+    ["budget ab 75 lakh karo", 7500000],
+    ["Rent under 0.5 lakh per month", 50000],
+    ["Maximum budget INR 32000000", 32000000],
+    ["budget ₹3,20,00,000", 32000000],
+    ["budget unlimited", null],
+    ["under 4 BHK", undefined],
+    ["EMI under 50000", undefined],
+    ["down payment budget 20 lakh", undefined],
+    ["between 2 crore and 3 crore", undefined],
+    ["minimum budget 2 crore", undefined],
+  ])
+    assert.equal(helpers.explicitChatBudget(text), expected, text);
+});
+
+test("follow-up budget corrects model arithmetic and exposes exactly the queried filters", async () => {
+  let applied;
+  const s = setup({
+    plan: { ...searchPlan, maxPrice: 3200000, bedrooms: 3, locality: "" },
+    search: async (filters) => {
+      applied = filters;
+      return { total: 0, items: [] };
+    },
+  });
+  const response = await s.handler(
+    request({
+      messages: [
+        { role: "user", text: "Gurugram mein properties dikhao" },
+        { role: "assistant", text: "Found properties" },
+        { role: "user", text: "Budget 3.2 crore tak rakho aur 3 BHK chahiye" },
+      ],
+    }),
+  );
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(applied.max, 32000000);
+  assert.deepEqual(result.filters, {
+    purpose: "sale",
+    city: "Gurugram",
+    locality: "",
+    maxPrice: 32000000,
+    bedrooms: 3,
+    type: "BUILDER_FLOOR",
+  });
+});
+
+test("removing a budget clears the ceiling and invalid explicit budgets fail safely", async () => {
+  const cleared = await (
+    await setup({ plan: searchPlan }).handler(
+      request({
+        messages: [{ role: "user", text: "budget unlimited" }],
+      }),
+    )
+  ).json();
+  assert.equal(cleared.filters.maxPrice, null);
+  for (const text of ["budget -1 lakh", "budget 500 crore"])
+    assert.equal(
+      (
+        await setup({ plan: searchPlan }).handler(
+          request({
+            messages: [{ role: "user", text }],
+          }),
         )
       ).status,
       503,
