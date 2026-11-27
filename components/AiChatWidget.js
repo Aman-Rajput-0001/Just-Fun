@@ -17,6 +17,7 @@ export default function AiChatWidget() {
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
   const [enquiry, setEnquiry] = useState(null);
+  const [formFocused, setFormFocused] = useState(false);
   const dialog = useRef(null);
   const launcher = useRef(null);
   const input = useRef(null);
@@ -40,6 +41,18 @@ export default function AiChatWidget() {
   }
 
   useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    const update = () => setFormFocused(Boolean(
+      document.activeElement?.closest("form") &&
+      !dialog.current?.contains(document.activeElement),
+    ));
+    document.addEventListener("focusin", update);
+    document.addEventListener("focusout", update);
+    return () => {
+      document.removeEventListener("focusin", update);
+      document.removeEventListener("focusout", update);
+    };
+  }, []);
   useEffect(() => {
     if (open) {
       dialog.current.showModal();
@@ -108,7 +121,7 @@ export default function AiChatWidget() {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="fixed bottom-6 right-6 z-40 rounded-full border border-brand bg-navy px-5 py-3 text-sm font-bold text-white shadow-xl"
+        className={`fixed bottom-24 right-6 z-40 rounded-full border border-brand bg-navy px-5 py-3 text-sm font-bold text-white shadow-xl ${formFocused ? "invisible" : ""}`}
       >
         Chat with Brickbaaz
       </button>

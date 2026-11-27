@@ -168,7 +168,7 @@ export default function InterestForm({
           {state.error}
         </p>
       )}
-      <button disabled={pending} className={btn("brand", "w-full")}>
+      <button disabled={pending} className={btn("brand", "w-full scroll-mb-44")}>
         {pending ? "Sending…" : manual ? "Add lead" : "Send enquiry"}
       </button>
     </form>
