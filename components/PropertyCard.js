@@ -1,3 +1,4 @@
+import { CompareToggle } from "@/components/Comparison";
 import Link from "next/link";
 import { Icon, Pill, cx, btn } from "@/components/ui";
 import SaveButton from "@/components/SaveButton";
@@ -154,6 +155,7 @@ export default function PropertyCard({
           I&apos;m interested →
         </Link>
       </div>
+      {p.status === "ACTIVE" && <CompareToggle id={p.id} title={p.title} />}
     </article>
   );
 }

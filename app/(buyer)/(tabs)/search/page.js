@@ -1,3 +1,4 @@
+import { CompareToggle } from "@/components/Comparison";
 import CompactPropertyCard from "@/components/CompactPropertyCard";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -68,6 +69,7 @@ export default async function SearchPage({ searchParams }) {
                   <p className="truncate text-[11px] text-mute">{bhkLabel(p)} · {p.locality}</p>
                 </div>
               </Link>
+              <CompareToggle id={p.id} title={p.title} />
             </div>
           ))}
         </div>
