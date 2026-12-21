@@ -60,47 +60,29 @@ export default async function Explore({ searchParams }) {
           { "@type": "WebSite", "@id": absoluteUrl("/#website"), name: "Brickbaaz", url: absoluteUrl("/"), publisher: { "@id": absoluteUrl("/#organization") } },
         ],
       }).replace(/</g, "\\u003c") }} />
-      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
-        <div className="min-w-0 space-y-5">
-          <p className="home-eyebrow">BRICKBAAZ · BUY &amp; RENT</p>
-          <h1 className="text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
-            Properties in {city}
-          </h1>
-          <HomeSearch
-            key={purpose}
-            city={city}
-            purpose={purpose}
-            localities={[...new Set(items.map((item) => item.locality.trim()).filter(Boolean))].slice(0, 3)}
-          />
+      <div className="discovery">
+        <div className="discovery-banner">
+          <p><Icon name="pin" className="h-4 w-4" /> {city}, Haryana</p>
+          <h1>Find a home<span>in {city}</span></h1>
         </div>
-        <div className="min-w-0 overflow-hidden rounded-2xl bg-navy shadow-lg">
-          <Hero
-            photos={items
-              .flatMap((property) => {
-                const photo = property.media.find(
-                  (media) => media.kind === "IMAGE",
-                );
-                return photo
-                  ? [{ url: imgUrl(photo.url, 1600), title: property.title }]
-                  : [];
-              })
-              .slice(0, 2)}
-          />
-        </div>
+        <HomeSearch
+          city={city}
+          purpose={purpose}
+          localities={[...new Set(items.map((item) => item.locality.trim()).filter(Boolean))].slice(0, 3)}
+        />
       </div>
 
-      <section id="properties" data-reveal className="home-section space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <Heading
-            eyebrow="DISCOVER YOUR NEXT HOME"
-            title="Featured properties"
-          >
-            Explore {purpose === "rent" ? "rental homes" : "homes for sale"} in{" "}
-            {city}, with photos, prices and the details that matter.
-          </Heading>
-          <span className="rounded-full bg-brand-soft px-4 py-2 text-xs font-bold text-brand">
-            {total} active {purpose === "rent" ? "rental" : "sale"} listings
-          </span>
+      <section id="properties" data-reveal className="home-section space-y-5">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="home-heading">Featured properties</h2>
+            <p className="mt-1 text-sm text-mute">
+              {total} {total === 1 ? "listing" : "listings"} for {purpose === "rent" ? "rent" : "sale"} in {city}
+            </p>
+          </div>
+          <Link href={`/search?p=${purpose}`} className="shrink-0 text-sm font-bold text-brand">
+            View all →
+          </Link>
         </div>
         {items.length ? (
           <>
@@ -126,9 +108,6 @@ export default async function Explore({ searchParams }) {
             </a>
           </Card>
         )}
-        <Link href={`/search?p=${purpose}`} className={btn("soft")}>
-          See all properties <span aria-hidden="true">→</span>
-        </Link>
       </section>
 
       <section data-reveal className="home-section space-y-5">
@@ -167,6 +146,23 @@ export default async function Explore({ searchParams }) {
 
 
       <BankingPartners />
+
+      <section aria-label="Brickbaaz tour" className="mx-auto max-w-3xl">
+        <div className="min-w-0 overflow-hidden rounded-2xl bg-navy shadow-lg">
+          <Hero
+            photos={items
+              .flatMap((property) => {
+                const photo = property.media.find(
+                  (media) => media.kind === "IMAGE",
+                );
+                return photo
+                  ? [{ url: imgUrl(photo.url, 1600), title: property.title }]
+                  : [];
+              })
+              .slice(0, 2)}
+          />
+        </div>
+      </section>
 
 
 
