@@ -26,7 +26,7 @@ export default function SearchToolbar() {
     router.push(`/search?${q}`);
   };
   return (
-    <div className="flex items-center gap-2">
+    <div className="result-tools flex items-center gap-2">
       <label className="flex min-w-0 flex-1 items-center gap-1 rounded-xl border border-line bg-white px-3 py-2 text-xs">
         <span className="shrink-0 text-mute">Sort:</span>
         <select value={sp.get("sort") ?? "new"} onChange={(e) => set("sort", e.target.value)} aria-label="Sort" className="min-w-0 flex-1 bg-transparent font-bold outline-none">

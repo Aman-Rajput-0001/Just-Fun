@@ -64,13 +64,13 @@ export default async function Dashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="mb-2 text-[10px] font-bold tracking-[.2em] text-brand">
-            YOUR PROPERTY BUSINESS
+            DASHBOARD
           </p>
           <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">
             Welcome back, {owner.name?.split(" ")[0] || "Owner"}.
           </h1>
           <p className="mt-2 text-sm text-mute">
-            Your properties, conversations and next opportunities.
+            Track listings, enquiries and visits.
           </p>
         </div>
         <Link href="/owner/post" className={btn("brand")}>
@@ -82,11 +82,10 @@ export default async function Dashboard() {
         <div className="max-w-xl">
           <Pill tone="brand">OWNER WORKSPACE</Pill>
           <h2 className="mt-4 text-xl font-bold md:text-2xl">
-            Make room for your next deal.
+            Lead follow-ups
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-white/60">
-            Keep your inventory fresh, respond to interested buyers and take
-            your next site visit forward.
+            Review new enquiries and plan your next site visits.
           </p>
         </div>
         <Link
@@ -99,7 +98,7 @@ export default async function Dashboard() {
       {crmDue > 0 && (
         <Link
           href="/owner/crm?due=overdue"
-          className="block rounded-2xl border border-orange-200 bg-brand-soft p-4 text-sm font-bold text-brand"
+          className="block rounded-2xl border border-line bg-brand-soft p-4 text-sm font-bold text-brand"
         >
           {crmDue} overdue CRM follow-ups need your attention →
         </Link>

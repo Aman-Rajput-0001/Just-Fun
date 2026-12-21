@@ -17,7 +17,7 @@ function Slider({ label, value, set, min, max, step, show }) {
         <label htmlFor={label} className="font-bold text-mute">{label}</label>
         <span className="font-extrabold">{show(value)}</span>
       </div>
-      <input id={label} type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(Number(e.target.value))} className="w-full accent-[#0b1426]" />
+      <input id={label} type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(Number(e.target.value))} className="w-full accent-[#093f40]" />
     </div>
   );
 }

@@ -13,10 +13,10 @@ export default async function Saved() {
   const user = await getBuyer();
   if (!user)
     return (
-      <div className="space-y-4 px-4 pt-10 text-center">
+      <div className="account-prompt space-y-4 text-center">
         <h1 className="text-xl font-extrabold">Your shortlist</h1>
         <p className="text-sm text-mute">
-          Log in to save properties and get alerts when prices change.
+          Log in to save homes and revisit your favourite projects.
         </p>
         <Link href="/login?next=/saved" className={btn("primary", "mx-auto")}>
           Log in

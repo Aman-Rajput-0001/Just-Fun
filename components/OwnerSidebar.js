@@ -24,12 +24,12 @@ export default function OwnerSidebar() {
         className="mb-8 text-2xl font-extrabold tracking-tight"
       >
         Brick<span className="text-brand">baaz</span>
-        <span className="mt-2 block text-[10px] font-semibold tracking-[.24em] text-white/45">
+        <span className="mt-2 block text-[10px] font-semibold tracking-[.24em] text-white/80">
           OWNER WORKSPACE
         </span>
       </Link>
-      <p className="mb-2 px-3 text-[10px] font-bold tracking-[.18em] text-white/40">
-        YOUR BUSINESS
+      <p className="mb-2 px-3 text-[10px] font-bold tracking-[.18em] text-white/80">
+        MANAGE
       </p>
       <nav aria-label="Owner workspace" className="space-y-2">
         {links.map(([label, href, icon]) => {
@@ -39,7 +39,7 @@ export default function OwnerSidebar() {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${active ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5 hover:text-white"}`}
+              className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${active ? "bg-white/15 text-white" : "text-white/80 hover:bg-white/5 hover:text-white"}`}
             >
               <Icon
                 name={icon}
@@ -51,9 +51,9 @@ export default function OwnerSidebar() {
         })}
       </nav>
       <div className="mt-auto space-y-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-        <p className="text-sm font-bold">Your next opportunity starts here.</p>
-        <p className="text-xs leading-relaxed text-white/55">
-          Publish a property and connect with interested buyers.
+        <p className="text-sm font-bold">Manage inventory</p>
+        <p className="text-xs leading-relaxed text-white/80">
+          Add photos, pricing and availability.
         </p>
         <Link
           href="/owner/post"

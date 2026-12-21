@@ -924,7 +924,7 @@ export default function PostWizard({ initial, id: initialId, inviteToken }) {
                   type="checkbox"
                   checked={d.negotiable}
                   onChange={(e) => set("negotiable", e.target.checked)}
-                  className="h-5 w-5 accent-[#0b1426]"
+                  className="h-5 w-5 accent-[#093f40]"
                 />{" "}
                 Price is negotiable
               </label>
@@ -1061,7 +1061,7 @@ export default function PostWizard({ initial, id: initialId, inviteToken }) {
                 type="checkbox"
                 checked={d.confirmed}
                 onChange={(e) => set("confirmed", e.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[#0b1426]"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[#093f40]"
               />
               I confirm these details are correct.
             </label>

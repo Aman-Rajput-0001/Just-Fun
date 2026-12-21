@@ -6,7 +6,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport = { themeColor: "#e07a1f" };
+export const viewport = { themeColor: "#007469" };
 
 export default function OwnerRoot({ children }) {
   return children;

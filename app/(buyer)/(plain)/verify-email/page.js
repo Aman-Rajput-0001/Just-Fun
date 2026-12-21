@@ -15,7 +15,7 @@ export default async function VerifyEmail({ searchParams }) {
   return (
     <>
       <BackBar title="Verify email" fallback="/" />
-      <div className="space-y-5 px-4 pt-10 text-center">
+      <div className="auth-recovery space-y-5 px-4 pt-10 text-center">
         {done ? (
           <>
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-ok text-white"><Icon name="check" className="h-8 w-8" /></span>

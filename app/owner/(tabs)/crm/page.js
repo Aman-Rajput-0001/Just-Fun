@@ -73,11 +73,11 @@ export default async function Crm({ searchParams }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs font-bold tracking-widest text-brand">
-            YOUR SALES PIPELINE
+            SALES PIPELINE
           </p>
           <h1 className="mt-2 text-3xl font-extrabold">Lead CRM</h1>
           <p className="mt-2 text-sm text-mute">
-            Property, project, loan and imported contacts.
+            Track enquiries, visits and follow-ups.
           </p>
         </div>
         <div className="flex gap-2">

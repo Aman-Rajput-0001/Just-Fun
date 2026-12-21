@@ -6,12 +6,12 @@ export function Logo({ size = "text-lg" }) {
   return (
     <span className={cx("inline-flex items-center gap-1.5 font-extrabold tracking-tight", size)}>
       <svg viewBox="0 0 200 200" className="h-[1.4em] w-[1.4em]" aria-hidden="true">
-        <circle cx="100" cy="100" r="96" fill="#fff" stroke="#0b1426" strokeWidth="8" />
-        <circle cx="100" cy="100" r="82" fill="#0b1426" />
-        <path d="M62 76L100 44L138 76" fill="none" stroke="#e07a1f" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="100" cy="100" r="96" fill="#fff" stroke="#093f40" strokeWidth="8" />
+        <circle cx="100" cy="100" r="82" fill="#093f40" />
+        <path d="M62 76L100 44L138 76" fill="none" stroke="#ffe1a6" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
         <g transform="translate(68 88) scale(.8) translate(-70 -62)">
           <path fillRule="evenodd" fill="#fff" d="M70 62H112C134 62 144 74 144 87C144 96 139 103 131 107C142 111 150 120 150 131C150 146 138 156 116 156H70ZM92 80H108C116 80 120 84 120 88C120 92 116 96 108 96H92ZM92 114H110C119 114 124 119 124 124C124 129 119 134 110 134H92Z" />
-          <rect x="66" y="103" width="90" height="6" fill="#0b1426" />
+          <rect x="66" y="103" width="90" height="6" fill="#093f40" />
         </g>
       </svg>
       <span className="text-navy">
@@ -49,7 +49,7 @@ const btnTone = {
   primary: "bg-navy text-white",
   brand: "bg-brand text-white",
   soft: "bg-fill text-ink",
-  outline: "border-[1.5px] border-dashed border-line text-mute bg-white",
+  outline: "border border-line text-ink bg-white",
   ghost: "text-ink",
 };
 export const btn = (tone = "primary", extra) => cx(btnBase, btnTone[tone], extra);
@@ -83,7 +83,7 @@ export const inputCls =
 export function Field({ label, hint, children }) {
   return (
     <label className="block">
-      {label && <span className="mb-1 block text-[11px] font-bold text-mute">{label}</span>}
+      {label && <span className="mb-1 block text-xs font-bold text-ink">{label}</span>}
       {children}
       {hint && <span className="mt-1 block text-[11px] text-mute">{hint}</span>}
     </label>

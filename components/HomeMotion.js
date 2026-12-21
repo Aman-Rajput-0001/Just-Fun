@@ -4,8 +4,6 @@ import { useEffect, useRef } from "react";
 export default function HomeMotion({ children }) {
   const root = useRef(null);
   useEffect(() => {
-    // Allow heading decoration only after React has hydrated this subtree.
-    root.current.dataset.homeReady = "true";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animations = new Set();
     const observer = new IntersectionObserver(

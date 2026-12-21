@@ -11,19 +11,19 @@ export default async function Services({ searchParams }) {
   const loan = LOANS.includes(sp.loan) ? sp.loan : LOANS[0];
   return (
     <div className="space-y-8 p-4 md:p-8">
-      <OurServices />
       <section className="owner-banner rounded-3xl p-7 text-white md:p-12">
-        <p className="text-xs font-bold tracking-widest text-[#f2bc87]">
+        <p className="text-xs font-bold tracking-widest text-[#ffe1a6]">
           BRICKBAAZ SERVICES
         </p>
         <h1 className="mt-4 text-3xl font-extrabold md:text-5xl">
-          Finance for your next step.
+          Loans and finance
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">
           Explore loan assistance for your home, business, education and more.
           Tell us what you need and our team will connect with you.
         </p>
       </section>
+      <OurServices />
       <BankingPartners />
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
