@@ -22,13 +22,13 @@ export default function CustomerExperience({ children }) {
       if (entry.isIntersecting) { entry.target.classList.add("heading-visible"); observer.unobserve(entry.target); }
     }), { threshold: .3 });
     const scan = () => root.current.querySelectorAll("main h2").forEach(heading => {
-      if (observed.has(heading)) return;
+      if (heading.closest(".home-page:not([data-home-ready])") || observed.has(heading)) return;
       observed.add(heading); heading.classList.add("architectural-heading");
       if (reduced.matches) heading.classList.add("heading-visible"); else observer.observe(heading);
     });
     scan();
     const mutations = new MutationObserver(scan);
-    mutations.observe(root.current, { childList: true, subtree: true });
+    mutations.observe(root.current, { childList: true, subtree: true, attributeFilter: ["data-home-ready"] });
     const scroll = () => root.current?.querySelector(".customer-shell > header")?.classList.toggle("header-scrolled", window.scrollY > 24);
     scroll(); window.addEventListener("scroll", scroll, { passive: true });
     return () => { observer.disconnect(); mutations.disconnect(); window.removeEventListener("scroll", scroll); };

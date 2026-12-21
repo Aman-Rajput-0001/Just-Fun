@@ -11,8 +11,8 @@ import HomeMotion from "@/components/HomeMotion";
 import Hero from "@/components/Hero";
 import { Card, Icon, Logo, SectionTitle, btn } from "@/components/ui";
 import { businessInfo } from "@/lib/business";
-import { TYPE_LABEL, cityLabel, imgUrl } from "@/lib/format";
-import { CUSTOMER_CITIES } from "@/lib/city";
+import { TYPE_LABEL, imgUrl } from "@/lib/format";
+import HomeSearch from "@/components/HomeSearch";
 import { categoryCounts, featured, savedIds } from "@/lib/properties";
 import { getBuyer } from "@/lib/auth";
 
@@ -60,118 +60,34 @@ export default async function Explore({ searchParams }) {
           { "@type": "WebSite", "@id": absoluteUrl("/#website"), name: "Brickbaaz", url: absoluteUrl("/"), publisher: { "@id": absoluteUrl("/#organization") } },
         ],
       }).replace(/</g, "\\u003c") }} />
-      <Hero
-        photos={items
-          .flatMap((property) => {
-            const photo = property.media.find(
-              (media) => media.kind === "IMAGE",
-            );
-            return photo
-              ? [{ url: imgUrl(photo.url, 1600), title: property.title }]
-              : [];
-          })
-          .slice(0, 2)}
-      />
-      <Card
-        className="home-search relative z-10 space-y-4 !rounded-3xl !p-5 shadow-xl md:!p-7"
-        style={{ marginTop: -56 }}
-      >
-        <h1 className="text-lg font-extrabold md:text-2xl">Properties in Gurugram</h1>
-        <form action="/search" className="space-y-3">
-          <div className="grid grid-cols-2 rounded-xl bg-fill p-1 text-center text-[13px] font-bold">
-            {[
-              ["sale", "Buy Properties"],
-              ["rent", "Rent Homes"],
-            ].map(([v, l]) => (
-              <label
-                key={v}
-                className="cursor-pointer rounded-lg py-2.5 has-[:checked]:bg-white has-[:checked]:shadow-sm"
-              >
-                <input
-                  type="radio"
-                  name="p"
-                  value={v}
-                  defaultChecked={purpose === v}
-                  className="sr-only"
-                />
-                {l}
-              </label>
-            ))}
-          </div>
-          <label className="block">
-            <span className="mb-1 block text-[11px] font-bold text-mute">
-              Selected city
-            </span>
-            <select
-              name="city"
-              defaultValue={city}
-              className="w-full rounded-xl border border-line bg-fill px-3.5 py-3 text-sm font-semibold"
-            >
-              {CUSTOMER_CITIES.map((c) => (
-                <option key={c} value={c}>
-                  {cityLabel(c)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="mb-1 block text-[11px] font-bold text-mute">
-              Locality, project or BHK
-            </span>
-            <input
-              name="q"
-              placeholder="e.g. Sector 67, Golf Course Road, 3 BHK"
-              className="w-full rounded-xl border border-line bg-fill px-3.5 py-3 text-sm outline-none focus:border-navy"
-            />
-          </label>
-          <button className={btn("primary", "w-full")}>
-            <Icon name="search" className="h-4 w-4" />
-            Search Properties
-          </button>
-        </form>
-        <div className="no-scrollbar flex gap-2 overflow-x-auto">
-          {[
-            ["Ready to Move", `/search?p=${purpose}&poss=READY`],
-            ["Near Metro", `/search?p=${purpose}&q=metro`],
-            ["Under ₹1 Cr", `/search?p=${purpose}&max=10000000`],
-          ].map(([label, href]) => (
-            <Link
-              key={label}
-              href={href}
-              className="shrink-0 rounded-full bg-fill px-3 py-1.5 text-xs font-semibold"
-            >
-              {label}
-            </Link>
-          ))}
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
+        <div className="min-w-0 space-y-5">
+          <p className="home-eyebrow">BRICKBAAZ · BUY &amp; RENT</p>
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
+            Properties in {city}
+          </h1>
+          <HomeSearch
+            key={purpose}
+            city={city}
+            purpose={purpose}
+            localities={[...new Set(items.map((item) => item.locality.trim()).filter(Boolean))].slice(0, 3)}
+          />
         </div>
-      </Card>
-
-
-
-      <section data-reveal className="home-section space-y-5">
-        <SectionTitle action="View all →" href={`/search?p=${purpose}`}>
-          Explore by property type
-        </SectionTitle>
-        <div className="category-grid grid grid-cols-2 gap-3">
-          {CATS.map(([type, icon]) => (
-            <Link
-              key={type}
-              href={`/search?p=${purpose}&type=${type}`}
-              className="home-service-card rounded-2xl border border-line bg-white p-5 text-center"
-            >
-              <span className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand">
-                <Icon name={icon} />
-              </span>
-              <p className="text-sm font-bold">
-                {TYPE_LABEL[type].split(" / ")[0]}
-              </p>
-              <p className="mt-1 text-xs text-mute">
-                {counts[type] ?? 0} listings
-              </p>
-            </Link>
-          ))}
+        <div className="min-w-0 overflow-hidden rounded-2xl bg-navy shadow-lg">
+          <Hero
+            photos={items
+              .flatMap((property) => {
+                const photo = property.media.find(
+                  (media) => media.kind === "IMAGE",
+                );
+                return photo
+                  ? [{ url: imgUrl(photo.url, 1600), title: property.title }]
+                  : [];
+              })
+              .slice(0, 2)}
+          />
         </div>
-      </section>
+      </div>
 
       <section id="properties" data-reveal className="home-section space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -213,6 +129,31 @@ export default async function Explore({ searchParams }) {
         <Link href={`/search?p=${purpose}`} className={btn("soft")}>
           See all properties <span aria-hidden="true">→</span>
         </Link>
+      </section>
+
+      <section data-reveal className="home-section space-y-5">
+        <SectionTitle action="View all →" href={`/search?p=${purpose}`}>
+          Explore by property type
+        </SectionTitle>
+        <div className="category-grid grid grid-cols-2 gap-3">
+          {CATS.map(([type, icon]) => (
+            <Link
+              key={type}
+              href={`/search?p=${purpose}&type=${type}`}
+              className="home-service-card rounded-2xl border border-line bg-white p-5 text-center"
+            >
+              <span className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand">
+                <Icon name={icon} />
+              </span>
+              <p className="text-sm font-bold">
+                {TYPE_LABEL[type].split(" / ")[0]}
+              </p>
+              <p className="mt-1 text-xs text-mute">
+                {counts[type] ?? 0} listings
+              </p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section id="home-loan-emi" data-reveal className="home-section space-y-6" aria-labelledby="home-loan-title">

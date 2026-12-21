@@ -20,7 +20,7 @@ export default function EnquireNow() {
         aria-haspopup="dialog"
         aria-controls="customer-enquiry"
         onClick={() => dialog.current?.showModal()}
-        className="fixed right-0 top-1/2 z-40 -translate-y-1/2 rounded-l-xl bg-navy px-3 py-5 text-xs font-bold tracking-wide text-white shadow-lg transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className={`${pathname === "/" ? "hidden md:block" : ""} fixed right-0 top-1/2 z-40 -translate-y-1/2 rounded-l-xl bg-navy px-3 py-5 text-xs font-bold tracking-wide text-white shadow-lg transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand`}
         style={{ writingMode: "vertical-rl", minHeight: 132 }}
       >
         Enquire Now
