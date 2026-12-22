@@ -48,7 +48,7 @@ export default async function Listings({ searchParams }) {
   return (
     <div className="space-y-4 px-4 pb-8 pt-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-[22px] font-extrabold tracking-tight">Listings</h1>
+        <h1 className="text-[22px] font-extrabold tracking-tight">Property listings</h1>
         <Link
           href="/owner/post"
           className={btn("brand", "!px-3.5 !py-2 text-xs")}

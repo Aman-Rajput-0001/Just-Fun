@@ -113,6 +113,18 @@ export default function CustomerNavigation() {
           ))}
         </nav>
         <nav aria-label="Customer services" className="customer-menu-services">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="customer-enquiry"
+            className="rounded-xl bg-navy px-4 py-3 text-sm font-bold text-white xl:hidden"
+            onClick={() => {
+              close();
+              document.getElementById("customer-enquiry")?.showModal();
+            }}
+          >
+            Enquire Now
+          </button>
           <Link href="/inquiries" onClick={close}>
             My inquiries
           </Link>

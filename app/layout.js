@@ -1,3 +1,4 @@
+import SiteTheme from "@/components/SiteTheme";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SwRegister from "@/components/SwRegister";
@@ -18,7 +19,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0b1426",
+  themeColor: "#093f40",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -26,8 +27,9 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${jakarta.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full">
+        <SiteTheme />
         {children}
         <SwRegister />
       </body>

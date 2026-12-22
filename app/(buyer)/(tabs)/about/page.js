@@ -19,7 +19,7 @@ export default function AboutPage() {
           <div>
             <p className="home-eyebrow">ABOUT BRICKBAAZ</p>
             <h1 className="home-heading mt-3">
-              A clearer path to your next address.
+              Find a home in Gurugram
             </h1>
             <p className="mt-4 text-sm leading-7 text-mute">{business.intro}</p>
           </div>
@@ -55,7 +55,7 @@ export default function AboutPage() {
         </div>
         <div className="about-panel relative overflow-hidden rounded-[32px] bg-navy p-7 text-white md:p-10">
           <div className="relative z-10">
-            <p className="text-xs font-bold tracking-widest text-[#f2bc87]">
+            <p className="text-xs font-bold tracking-widest text-[#ffe1a6]">
               FOCUSED ON GURUGRAM
             </p>
             <p className="mt-5 text-3xl font-extrabold leading-tight md:text-4xl">
@@ -63,7 +63,7 @@ export default function AboutPage() {
               <br />
               Space to grow.
               <br />
-              <span className="text-[#f2bc87]">A move that feels right.</span>
+              <span className="text-[#ffe1a6]">A move that feels right.</span>
             </p>
             <p className="mt-6 max-w-sm text-sm leading-7 text-white/70">
               Homes, builder floors, plots and commercial spaces. Discover your
@@ -80,7 +80,7 @@ export default function AboutPage() {
                   key={label}
                   className="rounded-2xl border border-white/10 bg-white/5 p-4"
                 >
-                  <Icon name={icon} className="mb-3 h-5 w-5 text-[#f2bc87]" />
+                  <Icon name={icon} className="mb-3 h-5 w-5 text-[#ffe1a6]" />
                   <p className="text-xs font-semibold">{label}</p>
                 </div>
               ))}

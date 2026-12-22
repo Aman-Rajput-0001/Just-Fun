@@ -35,11 +35,11 @@ export default async function Projects({ searchParams }) {
       : raw;
   return (
     <div className="space-y-4 p-4">
-      <div>
+      <div className="page-intro">
         <p className="text-xs font-bold text-brand">NEW DEVELOPMENTS</p>
         <h1 className="text-2xl font-extrabold">Builder projects</h1>
         <p className="text-sm text-mute">
-          Discover projects across cities. {total} matches.
+          {total} {total === 1 ? "project" : "projects"} in Gurugram
         </p>
       </div>
       <Card>
@@ -81,7 +81,7 @@ export default async function Projects({ searchParams }) {
             type="number"
             min="0"
             defaultValue={sp.min}
-            placeholder="Min budget (INR)"
+            placeholder="Min budget (₹)"
             aria-label="Minimum budget"
             className={inputCls}
           />
@@ -90,7 +90,7 @@ export default async function Projects({ searchParams }) {
             type="number"
             min="0"
             defaultValue={sp.max}
-            placeholder="Max budget (INR)"
+            placeholder="Max budget (₹)"
             aria-label="Maximum budget"
             className={inputCls}
           />
@@ -111,7 +111,7 @@ export default async function Projects({ searchParams }) {
             aria-label="Sort"
             className={inputCls}
           >
-            <option value="new">Featured / newest</option>
+            <option value="new">Featured first</option>
             <option value="price">Lowest starting price</option>
           </select>
           <button className={btn("primary")}>Search projects</button>

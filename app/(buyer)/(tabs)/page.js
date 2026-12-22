@@ -11,8 +11,8 @@ import HomeMotion from "@/components/HomeMotion";
 import Hero from "@/components/Hero";
 import { Card, Icon, Logo, SectionTitle, btn } from "@/components/ui";
 import { businessInfo } from "@/lib/business";
-import { TYPE_LABEL, cityLabel, imgUrl } from "@/lib/format";
-import { CUSTOMER_CITIES } from "@/lib/city";
+import { TYPE_LABEL, imgUrl } from "@/lib/format";
+import HomeSearch from "@/components/HomeSearch";
 import { categoryCounts, featured, savedIds } from "@/lib/properties";
 import { getBuyer } from "@/lib/auth";
 
@@ -60,93 +60,55 @@ export default async function Explore({ searchParams }) {
           { "@type": "WebSite", "@id": absoluteUrl("/#website"), name: "Brickbaaz", url: absoluteUrl("/"), publisher: { "@id": absoluteUrl("/#organization") } },
         ],
       }).replace(/</g, "\\u003c") }} />
-      <Hero
-        photos={items
-          .flatMap((property) => {
-            const photo = property.media.find(
-              (media) => media.kind === "IMAGE",
-            );
-            return photo
-              ? [{ url: imgUrl(photo.url, 1600), title: property.title }]
-              : [];
-          })
-          .slice(0, 2)}
-      />
-      <Card
-        className="home-search relative z-10 space-y-4 !rounded-3xl !p-5 shadow-xl md:!p-7"
-        style={{ marginTop: -56 }}
-      >
-        <h1 className="text-lg font-extrabold md:text-2xl">Properties in Gurugram</h1>
-        <form action="/search" className="space-y-3">
-          <div className="grid grid-cols-2 rounded-xl bg-fill p-1 text-center text-[13px] font-bold">
-            {[
-              ["sale", "Buy Properties"],
-              ["rent", "Rent Homes"],
-            ].map(([v, l]) => (
-              <label
-                key={v}
-                className="cursor-pointer rounded-lg py-2.5 has-[:checked]:bg-white has-[:checked]:shadow-sm"
-              >
-                <input
-                  type="radio"
-                  name="p"
-                  value={v}
-                  defaultChecked={purpose === v}
-                  className="sr-only"
-                />
-                {l}
-              </label>
-            ))}
-          </div>
-          <label className="block">
-            <span className="mb-1 block text-[11px] font-bold text-mute">
-              Selected city
-            </span>
-            <select
-              name="city"
-              defaultValue={city}
-              className="w-full rounded-xl border border-line bg-fill px-3.5 py-3 text-sm font-semibold"
-            >
-              {CUSTOMER_CITIES.map((c) => (
-                <option key={c} value={c}>
-                  {cityLabel(c)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="mb-1 block text-[11px] font-bold text-mute">
-              Locality, project or BHK
-            </span>
-            <input
-              name="q"
-              placeholder="e.g. Sector 67, Golf Course Road, 3 BHK"
-              className="w-full rounded-xl border border-line bg-fill px-3.5 py-3 text-sm outline-none focus:border-navy"
-            />
-          </label>
-          <button className={btn("primary", "w-full")}>
-            <Icon name="search" className="h-4 w-4" />
-            Search Properties
-          </button>
-        </form>
-        <div className="no-scrollbar flex gap-2 overflow-x-auto">
-          {[
-            ["Ready to Move", `/search?p=${purpose}&poss=READY`],
-            ["Near Metro", `/search?p=${purpose}&q=metro`],
-            ["Under ₹1 Cr", `/search?p=${purpose}&max=10000000`],
-          ].map(([label, href]) => (
-            <Link
-              key={label}
-              href={href}
-              className="shrink-0 rounded-full bg-fill px-3 py-1.5 text-xs font-semibold"
-            >
-              {label}
-            </Link>
-          ))}
+      <div className="discovery">
+        <div className="discovery-banner">
+          <p><Icon name="pin" className="h-4 w-4" /> {city}, Haryana</p>
+          <h1>Find a home<span>in {city}</span></h1>
         </div>
-      </Card>
+        <HomeSearch
+          city={city}
+          purpose={purpose}
+          localities={[...new Set(items.map((item) => item.locality.trim()).filter(Boolean))].slice(0, 3)}
+        />
+      </div>
 
-
+      <section id="properties" data-reveal className="home-section space-y-5">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="home-heading">Featured properties</h2>
+            <p className="mt-1 text-sm text-mute">
+              {total} {total === 1 ? "listing" : "listings"} for {purpose === "rent" ? "rent" : "sale"} in {city}
+            </p>
+          </div>
+          <Link href={`/search?p=${purpose}`} className="shrink-0 text-sm font-bold text-brand">
+            View all →
+          </Link>
+        </div>
+        {items.length ? (
+          <>
+            <div className="grid grid-cols-2 gap-3 md:hidden" data-mobile-featured>
+              {items.map((p) => (
+                <CompactPropertyCard key={p.id} property={p} saved={saved.has(p.id)} />
+              ))}
+            </div>
+            <div className="hidden md:block">
+              <div className="home-scroll-grid property-grid">
+                {items.map((p) => (
+                  <PropertyCard key={p.id} property={p} saved={saved.has(p.id)} />
+                ))}
+              </div>
+            </div>
+          </>
+        ) : (
+          <Card className="!p-8 text-center text-sm text-mute">
+            No {purpose === "rent" ? "rental" : "sale"} listings are available
+            in {city} right now.{" "}
+            <a href="#contact" className="font-bold text-brand">
+              Tell us what you are looking for.
+            </a>
+          </Card>
+        )}
+      </section>
 
       <section data-reveal className="home-section space-y-5">
         <SectionTitle action="View all →" href={`/search?p=${purpose}`}>
@@ -173,48 +135,6 @@ export default async function Explore({ searchParams }) {
         </div>
       </section>
 
-      <section id="properties" data-reveal className="home-section space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <Heading
-            eyebrow="DISCOVER YOUR NEXT HOME"
-            title="Featured properties"
-          >
-            Explore {purpose === "rent" ? "rental homes" : "homes for sale"} in{" "}
-            {city}, with photos, prices and the details that matter.
-          </Heading>
-          <span className="rounded-full bg-brand-soft px-4 py-2 text-xs font-bold text-brand">
-            {total} active {purpose === "rent" ? "rental" : "sale"} listings
-          </span>
-        </div>
-        {items.length ? (
-          <>
-            <div className="grid grid-cols-2 gap-3 md:hidden" data-mobile-featured>
-              {items.map((p) => (
-                <CompactPropertyCard key={p.id} property={p} saved={saved.has(p.id)} />
-              ))}
-            </div>
-            <div className="hidden md:block">
-              <div className="home-scroll-grid property-grid">
-                {items.map((p) => (
-                  <PropertyCard key={p.id} property={p} saved={saved.has(p.id)} />
-                ))}
-              </div>
-            </div>
-          </>
-        ) : (
-          <Card className="!p-8 text-center text-sm text-mute">
-            No {purpose === "rent" ? "rental" : "sale"} listings are available
-            in {city} right now.{" "}
-            <a href="#contact" className="font-bold text-brand">
-              Tell us what you are looking for.
-            </a>
-          </Card>
-        )}
-        <Link href={`/search?p=${purpose}`} className={btn("soft")}>
-          See all properties <span aria-hidden="true">→</span>
-        </Link>
-      </section>
-
       <section id="home-loan-emi" data-reveal className="home-section space-y-6" aria-labelledby="home-loan-title">
         <div className="space-y-3">
           <p className="home-eyebrow">PLAN YOUR HOME LOAN</p>
@@ -226,6 +146,23 @@ export default async function Explore({ searchParams }) {
 
 
       <BankingPartners />
+
+      <section aria-label="Brickbaaz tour" className="mx-auto max-w-3xl">
+        <div className="min-w-0 overflow-hidden rounded-2xl bg-navy shadow-lg">
+          <Hero
+            photos={items
+              .flatMap((property) => {
+                const photo = property.media.find(
+                  (media) => media.kind === "IMAGE",
+                );
+                return photo
+                  ? [{ url: imgUrl(photo.url, 1600), title: property.title }]
+                  : [];
+              })
+              .slice(0, 2)}
+          />
+        </div>
+      </section>
 
 
 

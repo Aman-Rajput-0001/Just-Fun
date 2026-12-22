@@ -10,7 +10,7 @@ export default async function Reset({ searchParams }) {
   return (
     <>
       <BackBar title="New password" fallback="/login" />
-      <div className="space-y-5 px-4 pt-8">
+      <div className="auth-recovery space-y-5 px-4 pt-8">
         {token ? (
           <>
             <h1 className="text-2xl font-extrabold tracking-tight">Choose a new password</h1>

@@ -34,7 +34,7 @@ export default function HowItWorksPage() {
         id="how-it-works"
         className="home-section rounded-[32px] bg-navy p-6 text-white md:p-10"
       >
-        <p className="home-eyebrow !text-[#f2bc87]">HOW IT WORKS</p>
+        <p className="home-eyebrow !text-[#ffe1a6]">HOW IT WORKS</p>
         <h1 className="home-heading mt-3 !text-white">
           From browsing to a better-informed decision.
         </h1>
@@ -42,7 +42,7 @@ export default function HowItWorksPage() {
           {STEPS.map(([title, body, icon], i) => (
             <div key={title} className="relative border-t border-white/15 pt-6">
               <div className="mb-5 flex items-center justify-between">
-                <span className="text-3xl font-extrabold text-[#f2bc87]">
+                <span className="text-3xl font-extrabold text-[#ffe1a6]">
                   0{i + 1}
                 </span>
                 <Icon name={icon} className="h-6 w-6 text-white/60" />

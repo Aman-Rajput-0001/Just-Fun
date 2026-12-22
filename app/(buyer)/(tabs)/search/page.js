@@ -35,14 +35,16 @@ export default async function SearchPage({ searchParams }) {
 
   return (
     <div className="space-y-3 px-4 pb-8 pt-4">
-      <div className="flex items-end justify-between gap-2">
+      <div className="page-intro flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-[22px] font-extrabold tracking-tight">{f.city || "All cities"} {f.purpose === "RENT" ? "Rentals" : "Properties"}</h1>
         <span className="pb-1 text-xs font-semibold text-mute">{total} listings</span>
       </div>
-      <Suspense>
-        <FilterSheet count={total} />
-        <SearchToolbar />
-      </Suspense>
+      <div className="search-controls">
+        <Suspense>
+          <FilterSheet count={total} />
+          <SearchToolbar />
+        </Suspense>
+      </div>
 
       {view === "map" ? (
         <ResultsMap items={items} />
@@ -55,7 +57,7 @@ export default async function SearchPage({ searchParams }) {
           </Link>
         </Card>
       ) : view === "grid" ? (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {items.map((p) => (
             <div key={p.id} className="relative overflow-hidden rounded-2xl border border-line bg-white">
               <div className="absolute right-2 top-2 z-10">

@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { Pill } from "@/components/ui";
 import HeroGallery from "@/components/HeroGallery";
 import HeroVideo from "@/components/HeroVideo";
 
@@ -85,30 +84,8 @@ export default function Hero({ photos = [] }) {
     )
     .slice(0, 3);
   return (
-    <section className={`${hasVideo ? "video-hero" : ""} home-hero relative -mx-4 -mt-6 h-[460px] overflow-hidden bg-navy md:mx-0 md:mt-0 md:h-[540px] md:rounded-[32px]`}>
-      {hasVideo ? <HeroVideo /> : gallery.length ? <HeroGallery photos={gallery} /> : <Skyline />}
-      {!hasVideo && <>
-      <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/20" />
-      <div className="hero-copy relative flex h-full max-w-3xl flex-col justify-center gap-5 px-6 pb-24 md:px-14 md:pb-20">
-        <Pill tone="brand" className="self-start !px-3 !py-1.5 tracking-wider">
-          YOUR NEXT MOVE · GURUGRAM
-        </Pill>
-        <h1 className="text-[38px] font-extrabold leading-[1.08] tracking-tight text-white md:text-[64px]">
-          Find your property
-          <br />
-          <span className="text-[#f2bc87]">in Gurugram.</span>
-        </h1>
-        <p className="max-w-md text-sm leading-relaxed text-white/80 md:text-base">
-          Discover homes and builder projects in Gurugram. Connect directly,
-          explore freely, and find your place.
-        </p>
-        <div className="flex gap-5 text-[11px] font-semibold text-white/75 md:text-sm">
-          <span>Buy &amp; rent</span>
-          <span>Builder projects</span>
-          <span>Site visits</span>
-        </div>
-      </div>
-      </>}
+    <section className={hasVideo ? "video-hero home-hero relative aspect-video" : "home-hero relative aspect-video overflow-hidden"}>
+      {hasVideo ? <HeroVideo poster={gallery[0]?.url} /> : gallery.length ? <HeroGallery photos={gallery} /> : <Skyline />}
     </section>
   );
 }

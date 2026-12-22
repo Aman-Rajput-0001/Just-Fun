@@ -9,12 +9,12 @@ export default async function Testimonials() {
   });
   return (
     <div className="space-y-6 p-5 md:p-8">
-      <div>
+      <div className="page-intro">
         <p className="text-xs font-bold tracking-widest text-brand">
-          CUSTOMER STORIES
+          BRICKBAAZ
         </p>
         <h1 className="mt-3 text-3xl font-extrabold">
-          Real people. New beginnings.
+          Customer experiences
         </h1>
         <p className="mt-3 text-sm text-mute">
           Feedback and experiences shared by our customers.

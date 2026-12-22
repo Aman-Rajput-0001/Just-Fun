@@ -119,7 +119,7 @@ export default async function PropertyPage({ params, searchParams }) {
         title="Property Details"
         right={<ShareButton title={p.title} />}
       />
-      <div className="flex-1 pb-4">
+      <div className="property-overview flex-1 pb-4">
         <Gallery media={p.media} title={p.title}>
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {p.reraId && <Pill tone="ok">RERA {p.reraId}</Pill>}

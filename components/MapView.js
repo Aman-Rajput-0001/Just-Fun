@@ -53,14 +53,14 @@ export default function MapView({ markers = [], pin = null, onPick, className = 
     const { L, m } = ctx;
     layer.current.clearLayers();
     if (pin) {
-      L.marker([pin.lat, pin.lng], { icon: L.divIcon({ className: "", html: '<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;background:#e07a1f;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px #0004"></div>', iconSize: [22, 22], iconAnchor: [11, 22] }) }).addTo(layer.current);
+      L.marker([pin.lat, pin.lng], { icon: L.divIcon({ className: "", html: '<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;background:#007469;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px #0004"></div>', iconSize: [22, 22], iconAnchor: [11, 22] }) }).addTo(layer.current);
     }
     const pts = [];
     for (const k of markers) {
       pts.push([k.lat, k.lng]);
       const icon = L.divIcon({
         className: "",
-        html: `<div style="background:#0b1426;color:#fff;font:700 11px system-ui;padding:3px 8px;border-radius:99px;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 6px #0004;transform:translate(-50%,-50%)">${k.label}</div>`,
+        html: `<div style="background:#093f40;color:#fff;font:700 11px system-ui;padding:3px 8px;border-radius:99px;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 6px #0004;transform:translate(-50%,-50%)">${k.label}</div>`,
         iconSize: [0, 0],
       });
       L.marker([k.lat, k.lng], { icon }).on("click", () => cb.current.onMarkerClick?.(k)).addTo(layer.current);

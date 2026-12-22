@@ -18,7 +18,7 @@ export function Cover({ property, className, children }) {
   return (
     <div
       className={cx(
-        "relative overflow-hidden rounded-2xl bg-gradient-to-br from-fill to-[#d7dcec]",
+        "relative overflow-hidden rounded-2xl bg-gradient-to-br from-fill to-[#cee4df]",
         className,
       )}
     >
