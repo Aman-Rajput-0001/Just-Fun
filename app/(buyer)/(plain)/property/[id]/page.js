@@ -1,3 +1,4 @@
+import { CompareToggle } from "@/components/Comparison";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
@@ -159,6 +160,7 @@ export default async function PropertyPage({ params, searchParams }) {
                 .filter(Boolean)
                 .join(", ")}
             </p>
+            {p.status === "ACTIVE" && <CompareToggle id={p.id} title={p.title} detail />}
           </section>
 
           <Card className="space-y-3 !bg-fill/60">

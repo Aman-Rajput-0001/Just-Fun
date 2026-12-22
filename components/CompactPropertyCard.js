@@ -1,3 +1,4 @@
+import { CompareToggle } from "@/components/Comparison";
 import Link from "next/link";
 import { Cover } from "@/components/PropertyCard";
 import SaveButton from "@/components/SaveButton";
@@ -19,6 +20,7 @@ export default function CompactPropertyCard({ property: p, saved = false }) {
           <p className="truncate text-[11px] text-mute">{bhkLabel(p)} · {p.locality}</p>
         </div>
       </Link>
+      <CompareToggle id={p.id} title={p.title} />
     </article>
   );
 }
