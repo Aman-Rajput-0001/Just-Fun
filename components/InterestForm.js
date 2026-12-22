@@ -12,6 +12,8 @@ export default function InterestForm({
   source = "website",
   campaign,
   initialMessage,
+  onMessageChange,
+  otherHeading = "Talk to Brickbaaz",
   manual = false,
 }) {
   const [state, action, pending] = useActionState(
@@ -44,7 +46,7 @@ export default function InterestForm({
             : type === "LOAN"
               ? "Request loan assistance"
               : type === "OTHER"
-                ? "Talk to Brickbaaz"
+                ? otherHeading
                 : "I'm interested"}
         </h2>
         <p className="mt-1 text-xs text-mute">
@@ -148,8 +150,10 @@ export default function InterestForm({
           name="message"
           rows={3}
           maxLength={3000}
+          value={onMessageChange ? initialMessage : undefined}
+          onChange={onMessageChange ? (event) => onMessageChange(event.target.value) : undefined}
           defaultValue={
-            initialMessage ??
+            onMessageChange ? undefined : initialMessage ??
             (manual
               ? ""
               : `Hi, I'm interested in "${type === "LOAN" ? loan || LOANS[0] : title}" on Brickbaaz.`)

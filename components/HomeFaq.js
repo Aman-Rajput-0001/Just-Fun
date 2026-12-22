@@ -26,7 +26,7 @@ export default function HomeFaq() {
       <div className="flex flex-wrap gap-3 text-sm font-bold text-brand">
         <Link href="/projects">Explore Gurugram builder projects →</Link>
         <Link href="/services">Get home loan assistance →</Link>
-        <a href="#contact">Ask the Brickbaaz team →</a>
+        <Link href="/contact">Ask the Brickbaaz team →</Link>
       </div>
     </section>
   );

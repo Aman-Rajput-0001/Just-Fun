@@ -49,7 +49,7 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-          <Link href="/#contact" className={btn("primary")}>
+          <Link href="/contact" className={btn("primary")}>
             Talk to Brickbaaz <span aria-hidden="true">↗</span>
           </Link>
         </div>

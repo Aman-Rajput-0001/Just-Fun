@@ -14,6 +14,7 @@ const items = [
     (p) => /^\/(search|projects|builders)(\/|$)/.test(p),
   ],
   ["Saved", "/saved", "heart", (p) => p.startsWith("/saved")],
+  ["Contact us", "/contact", "phone", (p) => p === "/contact"],
   [
     "Profile",
     "/profile",
@@ -113,18 +114,20 @@ export default function CustomerNavigation() {
           ))}
         </nav>
         <nav aria-label="Customer services" className="customer-menu-services">
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="customer-enquiry"
-            className="rounded-xl bg-navy px-4 py-3 text-sm font-bold text-white xl:hidden"
-            onClick={() => {
-              close();
-              document.getElementById("customer-enquiry")?.showModal();
-            }}
-          >
-            Enquire Now
-          </button>
+          {path !== "/contact" && (
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="customer-enquiry"
+              className="rounded-xl bg-navy px-4 py-3 text-sm font-bold text-white xl:hidden"
+              onClick={() => {
+                close();
+                document.getElementById("customer-enquiry")?.showModal();
+              }}
+            >
+              Enquire Now
+            </button>
+          )}
           <Link href="/inquiries" onClick={close}>
             My inquiries
           </Link>
@@ -154,7 +157,6 @@ export default function CustomerNavigation() {
             ["Our services", "our-services"],
             ["How it works", "how-it-works"],
             ["Customer experiences", "experiences"],
-            ["Contact & support", "contact"],
           ].map(([label, id]) => (
             <Link
               key={id}

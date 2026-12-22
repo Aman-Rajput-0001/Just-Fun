@@ -103,9 +103,9 @@ export default async function Explore({ searchParams }) {
           <Card className="!p-8 text-center text-sm text-mute">
             No {purpose === "rent" ? "rental" : "sale"} listings are available
             in {city} right now.{" "}
-            <a href="#contact" className="font-bold text-brand">
+            <Link href="/contact" className="font-bold text-brand">
               Tell us what you are looking for.
-            </a>
+            </Link>
           </Card>
         )}
       </section>
@@ -264,7 +264,7 @@ export default async function Explore({ searchParams }) {
             <div className="mt-4 flex flex-col gap-3 text-sm text-white/65">
               <Link href="/about">About us</Link>
               <Link href="/testimonials">Customer experiences</Link>
-              <a href="#contact">Contact & support</a>
+              <Link href="/contact">Contact & support</Link>
               <Link href="/privacy">Privacy Policy</Link>
               <Link href="/terms">Terms & Conditions</Link>
             </div>

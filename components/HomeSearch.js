@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { Icon, btn } from "@/components/ui";
 
@@ -50,7 +52,7 @@ export default function HomeSearch({ purpose, city, localities }) {
         <button className="discovery-map" name="view" value="map">
           <Icon name="map" className="h-4 w-4" /> Map view
         </button>
-        <a href="#contact" className="md:!hidden">Enquire now</a>
+        <Link href="/contact" className="md:!hidden">Enquire now</Link>
       </div>
     </form>
   );

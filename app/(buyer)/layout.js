@@ -12,7 +12,7 @@ export default function BuyerLayout({ children }) {
     <>
       {children}
       <AiChatWidget />
-      <EnquireNow />
+      {path !== "/contact" && <EnquireNow />}
     </>
   );
 }
